@@ -1,0 +1,15 @@
+# python
+__pycache__/
+*.pyc
+
+# virtual environments
+venv/
+.venv/
+
+# passwords and local settings
+.env
+
+# editor and system files
+.vscode/
+.ds_store
+thumbs.db

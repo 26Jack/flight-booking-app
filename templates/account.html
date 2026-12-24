@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block body %}
+<h2>Account</h2>
+<form method="post">
+  <p>Email: {{ me.email }}</p>
+  <p>Name <input name="name" value="{{ me.name }}" required></p>
+  <p>Home airport
+    <select name="home_airport">
+      <option value=""></option>
+      {% for ap in airports %}<option value="{{ ap.iata_code }}" {% if me.home_airport == ap.iata_code %}selected{% endif %}>{{ ap.iata_code }} - {{ ap.name }}</option>{% endfor %}
+    </select>
+  </p>
+  <button>Save</button>
+</form>
+
+<h3>Addresses</h3>
+{% if addrs %}
+<table>
+  <tr><th>Street</th><th>City</th><th>State</th><th>Zip</th><th>Country</th><th></th></tr>
+  {% for ad in addrs %}
+  <tr>
+    <td>{{ ad.street }}</td><td>{{ ad.city }}</td><td>{{ ad.state or '' }}</td><td>{{ ad.zip }}</td><td>{{ ad.country }}</td>
+    <td>
+      <a href="{{ url_for('address', aid=ad.address_id) }}">edit</a>
+      <form class="inline" method="post" action="{{ url_for('delete_address', aid=ad.address_id) }}"><button>delete</button></form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}<p>No addresses yet.</p>{% endif %}
+<p><a href="{{ url_for('address') }}">Add address</a></p>
+
+<h3>Credit cards</h3>
+{% if cards %}
+<table>
+  <tr><th>Card</th><th>Name on card</th><th>Expires</th><th>Billing address</th><th></th></tr>
+  {% for c in cards %}
+  <tr>
+    <td>ending in {{ c.card_number[-4:] }}</td><td>{{ c.holder_name }}</td><td>{{ c.exp_date.strftime('%m/%Y') }}</td>
+    <td>{{ c.street }}, {{ c.city }}</td>
+    <td>
+      <a href="{{ url_for('card', num=c.card_number) }}">edit</a>
+      <form class="inline" method="post" action="{{ url_for('delete_card', num=c.card_number) }}"><button>delete</button></form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}<p>No cards yet.</p>{% endif %}
+<p><a href="{{ url_for('card') }}">Add card</a></p>
+{% endblock %}

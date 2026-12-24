@@ -1,0 +1,31 @@
+<form action="{{ url_for('search') }}">
+  <p>
+    From <select name="src" required>
+      <option value=""></option>
+      {% for ap in airports %}<option value="{{ ap.iata_code }}" {% if a.src == ap.iata_code %}selected{% endif %}>{{ ap.iata_code }} - {{ ap.name }}</option>{% endfor %}
+    </select>
+    To <select name="dst" required>
+      <option value=""></option>
+      {% for ap in airports %}<option value="{{ ap.iata_code }}" {% if a.dst == ap.iata_code %}selected{% endif %}>{{ ap.iata_code }} - {{ ap.name }}</option>{% endfor %}
+    </select>
+  </p>
+  <p>
+    Depart <input type="date" name="date" value="{{ a.date }}" required>
+    <label><input type="checkbox" name="round_trip" value="1" {% if a.round_trip %}checked{% endif %}> Round trip</label>,
+    return <input type="date" name="ret_date" value="{{ a.ret_date }}">
+  </p>
+  <p>
+    Max flights per connection
+    <select name="max_legs">
+      {% for n in [3, 2, 1] %}<option {% if a.max_legs|string == n|string %}selected{% endif %}>{{ n }}</option>{% endfor %}
+    </select>
+    Max trip length <input type="number" name="max_hours" min="1" step="0.5" value="{{ a.max_hours }}" style="width:5em"> hrs
+    Max price $<input type="number" name="max_price" min="1" value="{{ a.max_price }}" style="width:6em">
+  </p>
+  <p>
+    Sort by
+    <label><input type="radio" name="sort" value="price" {% if a.sort != 'duration' %}checked{% endif %}> price</label>
+    <label><input type="radio" name="sort" value="duration" {% if a.sort == 'duration' %}checked{% endif %}> trip length</label>
+    <button>Search</button>
+  </p>
+</form>

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block body %}
+<h2>Register</h2>
+<form method="post">
+  <p>Email <input type="email" name="email" value="{{ request.form.email }}" required></p>
+  <p>Name <input name="name" value="{{ request.form.name }}" required></p>
+  <p>Home airport (optional)
+    <select name="home_airport">
+      <option value=""></option>
+      {% for ap in airports %}<option value="{{ ap.iata_code }}" {% if request.form.home_airport == ap.iata_code %}selected{% endif %}>{{ ap.iata_code }} - {{ ap.name }}</option>{% endfor %}
+    </select>
+  </p>
+  <button>Create account</button>
+</form>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block body %}
+<h2>{{ flights[0].dep_airport }} → {{ flights[-1].arr_airport }}</h2>
+<p>
+  Departs {{ flights[0].departure_time|dt }}, arrives {{ flights[-1].arrival_time|dt }}, total {{ duration|dur }}<br>
+  Economy total: {{ ep|money or 'sold out' }}<br>
+  First total: {{ fp|money or 'sold out' }}
+</p>
+<table>
+  <tr><th>Flight</th><th>From</th><th>To</th><th>Departs</th><th>Arrives</th><th>Length</th><th>Economy</th><th>First</th></tr>
+  {% for f in flights %}
+  <tr>
+    <td class="nw">{{ f.airline_code }} {{ f.flight_number }}</td>
+    <td>{{ f.dep_airport }} - {{ f.dep_name }}</td>
+    <td>{{ f.arr_airport }} - {{ f.arr_name }}</td>
+    <td class="nw">{{ f.departure_time|dt }}</td>
+    <td class="nw">{{ f.arrival_time|dt }}</td>
+    <td class="nw">{{ f.duration|dur }}</td>
+    <td class="nw">{{ f.economy_price|money or 'sold out' }} ({{ f.economy_left }} left)</td>
+    <td class="nw">{{ f.first_price|money or 'sold out' }} ({{ f.first_left }} left)</td>
+  </tr>
+  {% if not loop.last %}
+  <tr><td colspan="8"><i>layover in {{ f.arr_airport }}: {{ (loop.nextitem.departure_time - f.arrival_time)|dur }}</i></td></tr>
+  {% endif %}
+  {% endfor %}
+</table>
+{% endblock %}

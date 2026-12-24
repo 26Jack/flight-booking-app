@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block body %}
+<h2>Confirm booking</h2>
+{% for t in trips %}
+<h3>{{ t.flights[0].dep_airport }} → {{ t.flights[-1].arr_airport }} ({{ t.cls }})</h3>
+<table>
+  <tr><th>Flight</th><th>From</th><th>To</th><th>Departs</th><th>Arrives</th><th>Price</th></tr>
+  {% for f in t.flights %}
+  <tr>
+    <td>{{ f.airline_code }} {{ f.flight_number }}</td><td>{{ f.dep_airport }}</td><td>{{ f.arr_airport }}</td>
+    <td>{{ f.departure_time|dt }}</td><td>{{ f.arrival_time|dt }}</td><td>{{ f.amount|money }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endfor %}
+<p><b>Total: {{ total|money }}</b></p>
+{% if cards %}
+<form method="post">
+  <p>Pay with
+    <select name="card">
+      {% for c in cards %}<option value="{{ c.card_number }}">card ending in {{ c.card_number[-4:] }} (exp {{ c.exp_date.strftime('%m/%Y') }})</option>{% endfor %}
+    </select>
+    <button>Confirm booking</button>
+  </p>
+</form>
+{% else %}
+<p>You need a card on file to book. <a href="{{ url_for('account') }}">Add one on your account page</a>.</p>
+{% endif %}
+{% endblock %}

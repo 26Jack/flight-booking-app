@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block body %}
+<h2>My bookings</h2>
+{% for b in bookings %}
+<h3>Booking #{{ b.id }}</h3>
+<p>Booked {{ b.flights[0].booking_date|dt }}, paid with card ending in {{ b.flights[0].card_number[-4:] }}, total {{ b.total|money }}</p>
+<table>
+  <tr><th>Flight</th><th>From</th><th>To</th><th>Departs</th><th>Arrives</th><th>Class</th><th>Price</th></tr>
+  {% for f in b.flights %}
+  <tr>
+    <td>{{ f.airline_code }} {{ f.flight_number }}</td><td>{{ f.dep_airport }}</td><td>{{ f.arr_airport }}</td>
+    <td>{{ f.departure_time|dt }}</td><td>{{ f.arrival_time|dt }}</td><td>{{ f.seat_class }}</td><td>{{ f.amount|money }}</td>
+  </tr>
+  {% endfor %}
+</table>
+<form method="post" action="{{ url_for('cancel', bid=b.id) }}" onsubmit="return confirm('Cancel booking #{{ b.id }}?')">
+  <button>Cancel booking</button>
+</form>
+{% else %}
+<p>No bookings yet.</p>
+{% endfor %}
+{% endblock %}

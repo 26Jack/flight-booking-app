@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block body %}
+<h2>{{ 'Edit' if num else 'Add' }} card</h2>
+<form method="post">
+  <p>Card number <input name="card_number" value="{{ c.card_number or '' }}" required></p>
+  <p>Name on card <input name="holder_name" value="{{ c.holder_name or '' }}" required></p>
+  <p>Expires <input type="month" name="exp" value="{{ c.exp or '' }}" required></p>
+  <p>Billing address
+    <select name="billing" required>
+      {% for ad in addrs %}<option value="{{ ad.address_id }}" {% if c.billing|string == ad.address_id|string %}selected{% endif %}>{{ ad.street }}, {{ ad.city }}</option>{% endfor %}
+    </select>
+  </p>
+  <button>Save</button> <a href="{{ url_for('account') }}">cancel</a>
+</form>
+{% endblock %}

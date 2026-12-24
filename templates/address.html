@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block body %}
+<h2>{{ 'Edit' if aid else 'Add' }} address</h2>
+<form method="post">
+  <p>Street <input name="street" value="{{ a.street or '' }}" required></p>
+  <p>City <input name="city" value="{{ a.city or '' }}" required></p>
+  <p>State <input name="state" value="{{ a.state or '' }}"></p>
+  <p>Zip <input name="zip" value="{{ a.zip or '' }}" required></p>
+  <p>Country <input name="country" value="{{ a.country or 'USA' }}" required></p>
+  <button>Save</button> <a href="{{ url_for('account') }}">cancel</a>
+</form>
+{% endblock %}

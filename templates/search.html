@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% macro results(rows, name, title) %}
+<h3>{{ title }}</h3>
+{% if rows %}
+<table>
+  <tr><th>Route</th><th>Flights</th><th>Departs</th><th>Arrives</th><th>Length</th><th>Economy</th><th>First</th><th></th></tr>
+  {% for r in rows %}
+  {% set legs = r.legs|join(',') %}
+  <tr>
+    <td>{{ r.path|join(' → ') }}</td>
+    <td>{{ r.n }}</td>
+    <td>{{ r.start|dt }}</td>
+    <td>{{ r.finish|dt }}</td>
+    <td>{{ r.duration|dur }}</td>
+    <td>{% if r.ep %}<label><input type="radio" name="{{ name }}" value="{{ legs }}|Economy"> {{ r.ep|money }}</label>{% else %}-{% endif %}</td>
+    <td>{% if r.fp %}<label><input type="radio" name="{{ name }}" value="{{ legs }}|First"> {{ r.fp|money }}</label>{% else %}-{% endif %}</td>
+    <td><a href="{{ url_for('connection', legs=legs) }}" target="_blank">details</a></td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}<p>No connections found.</p>{% endif %}
+{% endmacro %}
+
+{% block body %}
+<h2>Search flights</h2>
+{% include "_search_form.html" %}
+<hr>
+<form action="{{ url_for('book') }}">
+  {{ results(out, 'out', 'Outbound: ' ~ a.src ~ ' → ' ~ a.dst ~ ', ' ~ a.date) }}
+  {% if ret is not none %}
+    {{ results(ret, 'ret', 'Return: ' ~ a.dst ~ ' → ' ~ a.src ~ ', ' ~ a.ret_date) }}
+  {% endif %}
+  {% if out or ret %}<p>Pick a fare{% if ret is not none %} for each direction{% endif %}, then <button>Book</button></p>{% endif %}
+</form>
+{% endblock %}
